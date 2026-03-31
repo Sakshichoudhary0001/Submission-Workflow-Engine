@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agentic Submission Studio</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow">Agentic Workflow Builder</p>
+          <h1>Turn project notes into a submission-ready case study.</h1>
+          <p class="hero__lede">
+            A full-stack workspace for shaping your problem statement, drafting the
+            write-up, planning your Loom, and saving polished versions as you go.
+          </p>
+          <div class="hero__actions">
+            <button id="sample-button" class="button button--primary">
+              Load Sample Project
+            </button>
+            <button id="generate-button" class="button button--ghost">
+              Generate Draft
+            </button>
+          </div>
+        </div>
+        <div class="hero__panel">
+          <div class="hero-metric">
+            <span class="hero-metric__label">Readiness</span>
+            <strong id="hero-score">0</strong>
+            <span id="hero-label">Waiting for input</span>
+          </div>
+          <div class="hero-metric hero-metric--muted">
+            <span class="hero-metric__label">Workflow</span>
+            <p id="hero-workflow">
+              Intake, synthesis, review, and Loom planning will appear here.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel panel--form">
+          <div class="panel__header">
+            <div>
+              <p class="eyebrow">Project Intake</p>
+              <h2>Submission Inputs</h2>
+            </div>
+            <button id="save-button" class="button button--secondary">Save Draft</button>
+          </div>
+
+          <form id="project-form" class="form-grid">
+            <label>
+              <span>Project Title</span>
+              <input name="title" placeholder="Autonomous Bug Triage Assistant" />
+            </label>
+
+            <label>
+              <span>Your Role</span>
+              <input name="role" placeholder="Solo builder / backend engineer / founder" />
+            </label>
+
+            <label class="field--full">
+              <span>Project Type</span>
+              <input
+                name="projectType"
+                placeholder="Agentic internal tool, AI operations platform, workflow assistant"
+              />
+            </label>
+
+            <label class="field--full">
+              <span>Problem Statement</span>
+              <textarea
+                name="problemStatement"
+                rows="4"
+                placeholder="What problem were you solving, for whom, and why was it painful?"
+              ></textarea>
+            </label>
+
+            <label class="field--full">
+              <span>Why This Problem</span>
+              <textarea
+                name="whyChosen"
+                rows="3"
+                placeholder="Why did you choose this problem in the first place?"
+              ></textarea>
+            </label>
+
+            <label class="field--full">
+              <span>Approach</span>
+              <textarea
+                name="approach"
+                rows="4"
+                placeholder="Describe your overall solution strategy and design thinking."
+              ></textarea>
+            </label>
+
+            <label class="field--full">
+              <span>Breakdown</span>
+              <textarea
+                name="breakdown"
+                rows="3"
+                placeholder="How did you break the problem down into systems, steps, or agents?"
+              ></textarea>
+            </label>
+
+            <label class="field--full">
+              <span>What Made It Different</span>
+              <textarea
+                name="uniqueness"
+                rows="3"
+                placeholder="What made your implementation unique, opinionated, or especially effective?"
+              ></textarea>
+            </label>
+
+            <label>
+              <span>Tech Stack</span>
+              <textarea
+                name="techStack"
+                rows="4"
+                placeholder="Node.js, FastAPI, React, Postgres, Docker"
+              ></textarea>
+            </label>
+
+            <label>
+              <span>Agentic Tools</span>
+              <textarea
+                name="agenticTools"
+                rows="4"
+                placeholder="Codex, autonomous workflows, retrieval, tool-using agents"
+              ></textarea>
+            </label>
+
+            <label class="field--full">
+              <span>Build Explanation</span>
+              <textarea
+                name="buildExplanation"
+                rows="4"
+                placeholder="How does the product work end to end?"
+              ></textarea>
+            </label>
+
+            <label>
+              <span>Key Features</span>
+              <textarea
+                name="keyFeatures"
+                rows="5"
+                placeholder="Structured intake&#10;Draft generation&#10;Saved history"
+              ></textarea>
+            </label>
+
+            <label>
+              <span>Workflows</span>
+              <textarea
+                name="workflows"
+                rows="5"
+                placeholder="Issue intake&#10;Context retrieval&#10;Decisioning"
+              ></textarea>
+            </label>
+
+            <label class="field--full">
+              <span>Why This Matters</span>
+              <textarea
+                name="whyThisMatters"
+                rows="3"
+                placeholder="Why are you proud of it, and why is it meaningful?"
+              ></textarea>
+            </label>
+
+            <label>
+              <span>Impact / Outcome</span>
+              <textarea
+                name="impact"
+                rows="3"
+                placeholder="What changed, improved, or became possible because of the project?"
+              ></textarea>
+            </label>
+
+            <label>
+              <span>Metrics / Proof</span>
+              <textarea
+                name="metrics"
+                rows="3"
+                placeholder="Reduced triage time by 40%, used by 5 teammates, etc."
+              ></textarea>
+            </label>
+
+            <label>
+              <span>Demo Link</span>
+              <input name="demoLink" placeholder="https://..." />
+            </label>
+
+            <label>
+              <span>Loom Link</span>
+              <input name="loomLink" placeholder="https://www.loom.com/share/..." />
+            </label>
+          </form>
+        </section>
+
+        <section class="stack">
+          <section class="panel panel--status">
+            <div class="panel__header">
+              <div>
+                <p class="eyebrow">Readiness Review</p>
+                <h2>Submission Score</h2>
+              </div>
+              <button id="export-button" class="button button--ghost">Export Markdown</button>
+            </div>
+
+            <div class="score">
+              <div class="score__ring">
+                <div class="score__value" id="score-value">0</div>
+              </div>
+              <div class="score__copy">
+                <h3 id="score-label">Waiting for input</h3>
+                <p id="score-summary">
+                  Fill in the form or load the sample project to generate your packet.
+                </p>
+              </div>
+            </div>
+
+            <div id="checklist" class="checklist"></div>
+            <div id="suggestions" class="suggestions"></div>
+          </section>
+
+          <section class="panel panel--preview">
+            <div class="panel__header">
+              <div>
+                <p class="eyebrow">Generated Output</p>
+                <h2>Written Submission</h2>
+              </div>
+              <button id="copy-button" class="button button--secondary">Copy Loom Outline</button>
+            </div>
+            <article id="document-preview" class="document-preview empty-state">
+              Generate a draft to see your structured write-up here.
+            </article>
+          </section>
+
+          <section class="panel panel--loom">
+            <div class="panel__header">
+              <div>
+                <p class="eyebrow">Loom Script</p>
+                <h2>Speaking Outline</h2>
+              </div>
+            </div>
+            <div id="loom-preview" class="loom-preview empty-state">
+              Your 5-10 minute recording plan will appear here.
+            </div>
+          </section>
+
+          <section class="panel panel--saved">
+            <div class="panel__header">
+              <div>
+                <p class="eyebrow">Saved Drafts</p>
+                <h2>Project History</h2>
+              </div>
+            </div>
+            <div id="saved-projects" class="saved-projects empty-state">
+              No saved drafts yet.
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <template id="document-section-template">
+      <section class="doc-section">
+        <h3></h3>
+        <div class="doc-paragraphs"></div>
+        <ul class="doc-bullets"></ul>
+      </section>
+    </template>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
